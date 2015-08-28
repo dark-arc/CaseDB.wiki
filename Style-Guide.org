@@ -9,9 +9,19 @@ Eventually this page will describe the entire site and how it looks, for now it'
    - [http://paletton.com/#uid=15x050kUB8TDz1EUG3APCnAAqqD]
 
 * Molecules
-
 * Organisms
+** Application
+*** Navigation
+Displays a links to the index of listed models
+*** Account
+Displays icons relating the current logged in account
 
+if the user is logged in the links should be =account::edit= and =account::logout=, if the user is not logged in the links should be =account::create= and =account::login=
+** People
+Display a list of people with links to their profile. This will be used to display lists of people associated with a case under each category. Simple links will probably be enough inside an li object. 
+** Events
+** CaseFiles
+** Users
 * Templates
 ** Header
 The header has the sole responsibility of displaying the site name on each page. 
