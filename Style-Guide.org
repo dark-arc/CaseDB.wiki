@@ -1,4 +1,5 @@
 Eventually this page will describe the entire site and how it looks, for now it's more a scrapbook of ideas. The design process is based on [[http://bradfrost.com/blog/post/atomic-web-design/][atomic design]] .
+
 * Atoms
 ** Fonts
  - Courier New
@@ -6,50 +7,47 @@ Eventually this page will describe the entire site and how it looks, for now it'
  - Layout : [http://www.csszengarden.com/089/]
  - Colour : [http://www.csszengarden.com/179/]
    - [http://paletton.com/#uid=15x050kUB8TDz1EUG3APCnAAqqD]
-```
-nav{
-    display:flex;
-    justify-content:center;
-}
-header{
-    font-size:3em;
-    text-align:center;
-    color:#ffe3b1;
 
-}
-nav a{
-    margin:0px 0.5em;
-    color:#aa2121;
-}
-h1,h2{
-    color:#aa2121; /*lighten*/
-    background:linear-gradient(to right,#49000c, #1d0005);
-    margin-right:10%;
-    margin-top:0;
-}
-main{
-    display:flex;
-}
-main p{
-    margin:0ex 1ex;
-}
-aside{
-    flex: 2;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-start;
-    order:99;
-}
-article{
-    flex:8;
-}
-$color-primary-0: #49000C;
-$color-primary-1: #100003;
-$color-primary-2: #1D0005;
-$color-primary-3: #BA001D;
-$color-primary-4: #F3D5DA;
-````
 * Molecules
+
 * Organisms
+
 * Templates
+** Header
+The header has the sole responsibility of displaying the site name on each page. 
+
+** Nav
+Navigation bar will contain the menu as well as account management links. 
+
+** Flash
+Flash bar should not exist unless required. When it does the flash bar should display all messages, with appropriate CSS classes.
+
+** Sidebar
+Sidebar should not exist unless required. When it does the sidebar will show page generated content. Any organism can be added to this by the view. 
+
+** Footer
+The footer will display copyright and contact information.
+
+** Main
+The main display will load either a form or data from the model.
+
+*** Form
+The form to create/update the model.
+
+*** Model
+Display the model's information, this screen will typically make use of the sidebar to display "side" information. 
+
 * Pages
+The page structure for each model should be laid out as below. Most of this (new, edit, show, index) can be placed under the application directory as they are boilerplate. The heavy lifting is then done by the partials. 
+
+ - app/
+   - views/
+     - model/
+        - new :: Renders the form partial, should only exist in application
+        - edit :: Renders the form partial, should only exist in application
+        - show :: Renders the _model partial with locals =style: :full= and =sidebar: true=
+        - index :: Renders the _model partial with locals =style: :short= and =sidebar: false=
+        - _form :: Contains the new/edit form
+        - _model :: Contains the code to display a single element. This will have multiple modes (full, list)
+          - full :: Displays the full content of the page 
+          - list :: Displays a horizontally short item that will have a link to the full view
