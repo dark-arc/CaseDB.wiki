@@ -1,0 +1,158 @@
+* CaseDB
+** Model Requirements
+*** Case File
+
+| Field | Required | Unique |   Size | Regex | Custom |   |
+| Name  | Yes      |        |   5-50 |       |        |   |
+| Brief | Yes      |        | 50-500 |       |        |   |
+
+| Type | With   |
+| Many | Event  |
+| Many | People |
+
+*** Event
+
+| Field   | Required | Unique | Size | Regex | Custom |
+| body    | Yes      |        | >100 |       |        |
+| tagline | No       |        |  <50 |       |        |
+| date    | Yes      |        |      |       |        |
+
+| Type | With     |
+| One  | CaseFile |
+| Many | People   |
+
+ - Empty tag line displays first sentence of body
+
+*** Person
+
+| Field      | Required | Unique |  Size | Regex | Custom       |
+| Name       | Yes      | No     | 5-200 |       |              |
+| Gender     | No       | No     |       |       | Enum         |
+| Height     | No       | No     |       |       | Enum         |
+| Weight     | No       | No     |       |       | Enum         |
+| EyeColour  | No       | No     |       |       | Enum         |
+| HairColour | No       | No     |       |       | Enum         |
+| HairLength | No       | No     |       |       | Enum         |
+| IC         | No       | No     |       |       | Enum         |
+| Birth      | No       | No     |       |       | Event,Single |
+| Death      | No       | No     |       |       | Event,Single |
+
+| Type | With     |
+| Many | CaseFile |
+| Many | Event    |
+
+*** Mark
+
+Marks are a more flexible way of describing a person. The usefulness
+should come from the marks themselves being generic (for example a
+mark called "atrophic scar" could be created). When linked to a person
+this will be combined to two other fields `location` and
+`description`. The design of this system was inspired by trying to
+find a way to provide generic attributes while still allowing them to
+be searchable within the database.
+
+ - A mark has only a name
+ - A mark is a hierarchical entry i.e. `medical->scar->atrophic` or
+   `tattoo->gang->gang_name`
+
+Marks have a link with the people model which will describe the
+location and description of the mark.
+
+*** Location
+
+Locations are a heirarchal tag structure. Each location will have a
+latitude and longtitude as well as an OpenStreet maps ID. This should make
+them pretty easy to display while the lat/lon will future proof the
+design. 
+
+*** User
+| Field    | Required | Unique |  Size | Regex | Custom     |
+| Username | Yes      | Yes    |       |       |            |
+| Password | Yes      | No     | 10-40 |       |            |
+| Email    | No       | Yes    |       |       |            |
+| Roles    |          |        |       |       | Array,Enum |
+
+*** Ability
+** Controller Requirements
+*** Home
+The home controller should only have two pages =Home= and =About=.
+
+| Page  | Roles | Render/Redirect | Features |
+| Home  | :any  | :home           |          |
+| About | :any  | :about          |          |
+
+*** Errors
+
+| Page | Roles | Render/Redirect | Features |
+|  404 | :any  | :error          |          |
+|  422 | :any  | :error          |          |
+|  500 | :any  | :error          |          |
+
+*** CaseFiles
+
+| Page    | Roles       | Render/Redirect | Features    |
+| New     | :researcher | _form           | Form,Errors |
+| Create  | :researcher | :show           | Flash       |
+| Edit    | :researcher | _form           | Form,Errors |
+| Update  | :researcher | :show           | Flash       |
+| Show    | :guest      | :show           |             |
+| Destroy | :researcher | :index          | Flash       |
+| Index   | :guest      | :index          |             |
+
+*** Events
+
+| Page    | Roles       | Render/Redirect | Features    |
+| New     | :researcher | _form           | Form,Errors |
+| Create  | :researcher | :show           | Flash       |
+| Edit    | :researcher | _form           | Form,Errors |
+| Update  | :researcher | :show           | Flash       |
+| Show    | :guest      | :show           |             |
+| Destroy | :researcher | :index          | Flash       |
+| Index   | :guest      | :index          |             |
+
+*** People
+
+| Page    | Roles       | Render/Redirect | Features    |
+| New     | :researcher | _form           | Form,Errors |
+| Create  | :researcher | :show           | Flash       |
+| Edit    | :researcher | _form           | Form,Errors |
+| Update  | :researcher | :show           | Flash       |
+| Show    | :guest      | :show           |             |
+| Destroy | :researcher | :index          | Flash       |
+| Index   | :guest      | :index          |             |
+
+*** Locations
+
+| Page    | Roles       | Render/Redirect | Features    |
+| New     | :researcher | _form           | Form,Errors |
+| Create  | :researcher | :show           | Flash       |
+| Edit    | :researcher | _form           | Form,Errors |
+| Update  | :researcher | :show           | Flash       |
+| Show    | :guest      | :show           |             |
+| Destroy | :researcher | :index          | Flash       |
+| Index   | :guest      | :index          |             |
+
+*** Session
+
+| Page    | Roles  | Render/Redirect | Features    |
+| New     | :guest | _form           | Form,Errors |
+| Create  | :guest | Home            | Flash       |
+| Destroy | :user  | Home            | Flash       |
+
+ - Destroy should not map to a resource (=session/destroy=)
+
+*** Users
+
+| Page    | Roles             | Render/Redirect | Features    |
+| New     | :any              | _form           | Form,Errors |
+| Create  | :any              | Home            | Flash       |
+| Edit    | :currentUser,:mod | _form           | Form,Errors |
+| Update  | :currentUser,:mod | :show           | Flash       |
+| Show    | :currentUser,:mod | :show           |             |
+| Destroy | :currentUser,:mod | Home            | Flash       |
+| Index   | :mod              | :index          |             |
+
+ - Users are only modifiable by themselves or :moderators.
+ - Username should be read only
+ - =Password_enc= should never be displayed
+ - Roles should only be editable by :moderators
